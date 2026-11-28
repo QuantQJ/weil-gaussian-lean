@@ -11,7 +11,7 @@
 \begin{document}
 \title[A Gaussian form of Weil's positivity criterion]{A Gaussian form of Weil's positivity criterion\\ for the Riemann hypothesis}
 \author{James C. Kerr}
-\date{November 19, 2026}
+\date{November 28, 2026}
 \subjclass[2020]{Primary 11M26; Secondary 11M06, 68V20}
 \keywords{Riemann hypothesis, Weil's criterion, explicit formula, Gaussian test functions, formal verification}
 \begin{abstract}
@@ -20,7 +20,8 @@ $A_b(\alpha)$ of two real variables, built from the primes and the gamma functio
 By the explicit formula $A_b(\alpha)$ is the Gaussian-smoothed density of the zeta zeros, so the result
 restricts Weil's positivity criterion to a two-parameter family of Gaussian test functions.
 Two corollaries follow: a two-point log-convexity criterion, and a criterion in which only a sum over
-primes appears. All statements have been formally verified in Lean~4 with Mathlib.
+primes appears. By the proof of the Riemann hypothesis announced by Alp\"oge in November 2026, the three
+conditions hold unconditionally. The equivalences have been formally verified in Lean~4 with Mathlib.
 \end{abstract}
 \maketitle
 
@@ -67,6 +68,14 @@ hypothesis holds if and only if for every $\alpha\in\R$ there is $C(\alpha)$ suc
 \end{equation}
 \end{theorem}
 
+The Riemann hypothesis has been proved by Alp\"oge \cite{Alpoge}, with a proof formalized in Lean. Combined with
+the results above this gives the following.
+
+\begin{corollary}\label{cor:uncond}
+For all $\alpha\in\R$ and $0<b\le1$ we have $A_b(\alpha)>0$; inequality \eqref{eq:two} holds for all
+$\alpha,h\in\R$ and $0<b\le1$; and for every $\alpha\in\R$ there is $C(\alpha)$ such that \eqref{eq:primes} holds.
+\end{corollary}
+
 \subsection*{Relation to known results}
 Weil \cite{Weil} showed that RH is equivalent to the nonnegativity of the zero-side functional
 $h\mapsto\sum_\rho\int_\R h(u)e^{i\tau_\rho u}\,du$ on autocorrelations $h=f*\tilde f$,
@@ -85,7 +94,11 @@ have been studied, notably to functions of compact support \cite{Yoshida,Bombier
 underlying Li's criterion \cite{Li,BL}; Weil himself later asked for classes of functions on which the
 positivity could be examined \cite[Commentaire]{Weil}. Related criteria with Gaussian test functions appear
 in \cite{Dow}, for all even Schwartz functions against a Gaussian weight, and in \cite{Takahashi}, for translated
-Gaussian windows on the critical line. For a reformulation of RH in a similar spirit see \cite{SD}.
+Gaussian windows on the critical line. The zero sum $\sum_\rho G_{b,\alpha}(\tau_\rho)$ is studied in
+\cite{ZZ}, where its exponential growth rate as $b\to0$, taken over $\alpha$ in a compact interval, is shown to
+detect zeros off the critical line, and a criterion of growth type on the prime side is derived; the criteria
+here concern the sign of this sum (Theorem~\ref{thm:main}, Corollary~\ref{cor:two}) and a bound at each fixed
+$\alpha$ (Theorem~\ref{thm:primes}). For a reformulation of RH in a similar spirit see \cite{SD}.
 
 \section{Proof of Theorem \ref{thm:main}}
 Throughout $s=1/(4b)$, so $0<b\le1$ means $s\ge\tfrac14$. For a zero $\rho=\tfrac12+\eta+i\gamma$ and $\alpha\in\R$ put
@@ -203,7 +216,7 @@ Theorem \ref{thm:primes} & \texttt{FleetPrimeOnlyRH.RH\_iff\_primeOnly\_bound}
 \noindent In the formal statements $A_b(\alpha)$ is \texttt{(rhs (gauss b $\alpha$)).re}, where \texttt{rhs} is the sum
 of the pole, archimedean and prime-power terms defined above. In \texttt{RH\_iff\_twoPoint} the existence of
 $\alpha_0$ is a hypothesis of the equivalence; the remark that it holds under RH uses the classical existence of a
-nontrivial zero and is not part of the formal statement. As a numerical check of \eqref{eq:EF},
+nontrivial zero and is not part of the formal statement. Corollary~\ref{cor:uncond} combines the equivalences with \cite{Alpoge}, whose formalization is a separate development; the combination is not checked here. As a numerical check of \eqref{eq:EF},
 $A_{1/2}(20)=1.486853331\ldots$ both from the prime powers below $4723$ and from the first $40$ zeros.
 
 \subsection*{Acknowledgement}
@@ -211,6 +224,8 @@ The Lean development and this note were prepared with the assistance of AI syste
 checked by the Lean kernel.
 
 \begin{thebibliography}{99}
+\bibitem{Alpoge} L.~Alp\"oge, Lean formalization of a proof of the Riemann hypothesis and of the generalized Riemann
+hypothesis for Dirichlet $L$-functions, with an accompanying note, 20 November 2026, \texttt{alpo.ge/remark.pdf}.
 \bibitem{Barner} K.~Barner, On A.~Weil's explicit formula, \emph{J. Reine Angew. Math.} \textbf{323} (1981), 139--152.
 \bibitem{Bombieri} E.~Bombieri, Remarks on Weil's quadratic functional in the theory of prime numbers, I,
 \emph{Rend. Mat. Acc. Lincei} (9) \textbf{11} (2000), 183--233.
@@ -234,5 +249,8 @@ criterion, preprint, Zenodo, 2025, doi:10.5281/zenodo.17574853.
 \emph{\OE uvres Scientifiques} II, Springer, 1979, 48--61, 527--528.
 \bibitem{Yoshida} H.~Yoshida, On Hermitian forms attached to zeta functions, in \emph{Zeta Functions in Geometry},
 Adv. Stud. Pure Math. \textbf{21}, 1992.
+\bibitem{ZZ} M.~Zineddine and R.~Zawdovski, Gaussian spectral packets for the Riemann zeta function: exact local
+detection, prime-side reconstruction, and computational validation, preprint, Preprints.org, 2026,
+doi:10.20944/preprints202610.1267.v1.
 \end{thebibliography}
 \end{document}
