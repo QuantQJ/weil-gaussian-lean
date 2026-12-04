@@ -1,0 +1,11 @@
+import FleetSignUncertainty
+
+#check @FleetSignUncertainty.signUncertaintyConstant
+#check @FleetSignUncertainty.eig_hornerTP
+#check @FleetSignUncertainty.sig_pos
+#check @FleetSignUncertainty.signUncertaintyConstant_le_cert
+#check @FleetSignUncertainty.signUncertaintyConstant_lt
+#print axioms FleetSignUncertainty.eig_hornerTP
+#print axioms FleetSignUncertainty.sig_pos
+#print axioms FleetSignUncertainty.signUncertaintyConstant_le_cert
+#print axioms FleetSignUncertainty.signUncertaintyConstant_lt

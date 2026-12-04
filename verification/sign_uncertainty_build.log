@@ -1,0 +1,27 @@
+== lake build FleetSignUncertaintyData  2026-12-04T05:26:08Z
+⚠ [9047/9048] Built FleetSignUncertaintyTheory (38s)
+warning: FleetSignUncertaintyTheory.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9048/9048] Built FleetSignUncertaintyData (60s)
+Build completed successfully (9048 jobs).
+== lake build FleetSignUncertaintyCert1  2026-12-04T05:27:53Z
+⚠ [9047/9049] Replayed FleetSignUncertaintyTheory
+warning: FleetSignUncertaintyTheory.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9049/9049] Built FleetSignUncertaintyCert1 (1158s)
+Build completed successfully (9049 jobs).
+== lake build FleetSignUncertaintyCert2  2026-12-04T05:47:17Z
+⚠ [9047/9049] Replayed FleetSignUncertaintyTheory
+warning: FleetSignUncertaintyTheory.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9049/9049] Built FleetSignUncertaintyCert2 (1220s)
+Build completed successfully (9049 jobs).
+== lake build FleetSignUncertaintyCert3  2026-12-04T06:07:44Z
+⚠ [9047/9049] Replayed FleetSignUncertaintyTheory
+warning: FleetSignUncertaintyTheory.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9049/9049] Built FleetSignUncertaintyCert3 (1191s)
+Build completed successfully (9049 jobs).
+== lake build FleetSignUncertainty  2026-12-04T06:27:42Z
+⚠ [9047/9052] Replayed FleetSignUncertaintyTheory
+warning: FleetSignUncertaintyTheory.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9052/9052] Built FleetSignUncertainty (39s)
+Build completed successfully (9052 jobs).
+== axioms 2026-12-04T06:28:27Z
+axioms exit 0

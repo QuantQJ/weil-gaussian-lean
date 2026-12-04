@@ -36,6 +36,24 @@ lake build FleetPrimePoleBoundRH FleetHeatPositivityRH FleetTwoPointConvexity Fl
 lake env lean verification/PaperAxioms.lean
 ```
 
+## Sign uncertainty paper
+
+Paper: J. C. Kerr, *An explicit upper bound for the sign uncertainty constant in dimension one, verified in Lean*
+(`paper/sign_uncertainty.pdf`).
+
+| | |
+|---|---|
+| Lean sources | the six `FleetSignUncertainty*.lean` files, unchanged since the first commit `2b40881` |
+| Lean, Mathlib | as above |
+| Commands | `lake build` of `FleetSignUncertaintyData`, `FleetSignUncertaintyCert1`, `FleetSignUncertaintyCert2`, `FleetSignUncertaintyCert3`, `FleetSignUncertainty`, one after another |
+| Result | each `Build completed successfully`, 2026-12-04; `Cert1`–`Cert3` took 1158 s, 1220 s and 1191 s |
+
+Files:
+
+- `sign_uncertainty_build.log` — full output of the commands above.
+- `SignUncertaintyAxioms.lean` — prints the statement and the axioms of each theorem cited in the paper.
+- `sign_uncertainty_axioms.txt` — its output: every cited theorem depends only on `propext`, `Classical.choice`, `Quot.sound`.
+
 ## Licences
 
 The Lean sources are licensed under Apache-2.0 and include third-party code listed in `NOTICE`.

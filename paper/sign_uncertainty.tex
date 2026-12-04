@@ -1,0 +1,170 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathcal{F}}
+\begin{document}
+\title[An upper bound for the sign uncertainty constant]{An explicit upper bound for the sign uncertainty constant\\ in dimension one, verified in Lean}
+\author{James C. Kerr}
+\date{December 3, 2026}
+\subjclass[2020]{Primary 42A38; Secondary 33C45, 68V20}
+\keywords{Sign uncertainty principle, Fourier eigenfunctions, Hermite functions, Descartes' rule of signs, formal verification, Lean 4}
+\begin{abstract}
+We give an explicit even function $f=\widehat f$ on $\R$, a polynomial of degree $400$ in $2\pi x^2$ with integer
+data times $e^{-\pi x^2}$, such that $f(0)<0$ and $f(x)>0$ for $2\pi x^2\ge 7887/4096$. Hence the sign uncertainty
+constant of Bourgain, Clozel and Kahane in dimension one satisfies
+$\mathbb{A}_+(1)^2\le 7887/(8192\pi)<0.30646$, that is, $\mathbb{A}_+(1)<0.5536$. The statement and its proof,
+including the positivity of the polynomial, are formally verified in Lean~4 with Mathlib; the numerical
+inequalities are decided by kernel evaluation on natural numbers.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $\widehat f(\xi)=\int_\R f(x)e^{-2\pi i x\xi}\,dx$, and for a real function $g$ on $\R$ let
+\[
+A(g)=\inf\{r>0:\ g(x)\ge 0\ \text{for all}\ |x|\ge r\}.
+\]
+Bourgain, Clozel and Kahane \cite{BCK} proved that $A(f)A(\widehat f)$ is bounded below by a positive constant
+over all nonzero even $f:\R\to\R$ with $f,\widehat f$ integrable, $f(0)\le 0$ and $\widehat f(0)\le 0$. Following
+\cite{CG} write $\mathbb{A}_+(1)$ for the infimum of $\sqrt{A(f)A(\widehat f)}$ over this class. Georgiev,
+G\'omez-Serrano, Tao and Wagner \cite[Problem~6.11]{GGTW} ask for the largest $C_{6.11}$ with
+$A(f)A(\widehat f)\ge C_{6.11}$ for every even $f\in L^1(\R)$ with $f(0)<0$ and $\widehat f(0)<0$.
+
+\begin{theorem}\label{thm:main}
+There is an even function $f:\R\to\R$, of the form $f(x)=Q(2\pi x^2)e^{-\pi x^2}$ with $Q$ a polynomial of
+degree $400$, such that $\widehat f=f$, $f(0)<0$, and $f(x)>0$ whenever $2\pi x^2\ge 7887/4096$. Consequently
+\[
+\mathbb{A}_+(1)^2\ \le\ \frac{7887}{8192\,\pi}\ <\ 0.30646,\qquad \mathbb{A}_+(1)<0.5536,\qquad C_{6.11}<0.30646 .
+\]
+\end{theorem}
+
+The function $f$ lies in both classes above, and $A(f)A(\widehat f)=A(f)^2\le 7887/(8192\pi)$, which gives the
+three inequalities.
+
+Earlier explicit functions gave $\mathbb{A}_+(1)\le 0.572990$ \cite{CG}, $\mathbb{A}_+(1)^2\le 0.321591$
+\cite{GGTW} and $\mathbb{A}_+(1)^2\le 0.3089$ \cite{CDW}; the lower bound $\mathbb{A}_+(1)\ge 0.45$ is due to
+Gon\c{c}alves, Oliveira e Silva and Steinerberger \cite{GOSS}. Tomar \cite{Tomar} proved
+$0.5502<\mathbb{A}_+(1)\le 0.5509$, with the upper bound from a self-dual combination of $1808$ pairs of
+Gaussians of several widths and centres, verified in ball arithmetic and in Lean~4; that upper bound is
+smaller than the one in Theorem~\ref{thm:main}. The function of Theorem~\ref{thm:main} is of a different kind,
+a single Gaussian times a polynomial, as in \cite{CG,GGTW}, and its positivity is certified by Descartes' rule of
+signs in exact integer arithmetic. Both results give $\mathbb{A}_+(1)<0.555$, the first assertion of
+\cite[Conjecture~1.7]{GOR}.
+
+\section{Fourier-invariant polynomials times a Gaussian}
+Put $G(x)=e^{-\pi x^2}$ and $t=2\pi x^2$, and let $a^\dagger g=2\pi x\,g-g'$. For Schwartz $g$,
+$\F(g')(\xi)=2\pi i\xi\,\widehat g(\xi)$ and $\F(xg)(\xi)=\tfrac{i}{2\pi}\widehat g\,'(\xi)$, hence
+\begin{equation}\label{eq:raise}
+\F(a^\dagger g)=-i\,a^\dagger\,\widehat g .
+\end{equation}
+So $a^\dagger$ maps an eigenfunction of $\F$ with eigenvalue $c$ to one with eigenvalue $-ic$, and
+$(a^\dagger)^4$ preserves the eigenvalue. For polynomials $q,r$ a direct computation gives
+\[
+a^\dagger\big(q(t)G\big)=4\pi x\,(S_{\rm e}q)(t)\,G,\qquad a^\dagger\big(x\,r(t)G\big)=(S_{\rm o}r)(t)\,G,
+\]
+with $S_{\rm e}q=q-q'$ and $S_{\rm o}r=(2t-1)r-2t\,r'$. Therefore
+\[
+(a^\dagger)^4\big(q(t)G\big)=16\pi^2\,(Tq)(t)\,G,\qquad T=S_{\rm o}S_{\rm e}S_{\rm o}S_{\rm e},
+\]
+and $T$ raises the degree by $2$. Since $\widehat G=G$, we obtain:
+
+\begin{lemma}\label{lem:eig}
+For all integers $r_0,\dots,r_m$ the function $f(x)=Q(2\pi x^2)e^{-\pi x^2}$ with
+$Q=\sum_{k=0}^{m}r_k\,T^k1$ satisfies $\widehat f=f$.
+\end{lemma}
+
+The functions $(T^k1)(2\pi x^2)e^{-\pi x^2}$ are, up to constants, the Hermite functions of index $4k$.
+In Theorem~\ref{thm:main}, $m=200$ and $r_0,\dots,r_{200}$ are explicit integers of at most $1018$ decimal
+digits; $Q$ has integer coefficients and degree $400$, with $Q(0)<0$.
+
+\section{Positivity}
+\begin{lemma}\label{lem:leaf}
+Let $p$ be a real polynomial of degree at most $n$.
+\begin{itemize}
+\item[(a)] If $p(0)>0$ and the polynomial $(1+z)^n p\big(1/(1+z)\big)$ has nonnegative coefficients and positive
+constant term, then $p>0$ on $[0,1]$.
+\item[(b)] If $p(A+v)$, as a polynomial in $v$, has nonnegative coefficients and positive constant term,
+then $p>0$ on $[A,\infty)$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) For $y\in(0,1]$ write $y=1/(1+z)$ with $z\ge 0$; then $p(y)=(1+z)^{-n}\cdot(1+z)^np(1/(1+z))>0$. The point
+$y=0$ is the hypothesis $p(0)>0$. (b) is immediate.
+\end{proof}
+
+Part (a) is applied to $p(y)=Q(a+wy)$ on $48$ consecutive intervals $[a,a+w]$ with rational endpoints that
+cover $[7887/4096,\,2074]$: three with endpoints in $\tfrac{1}{4096}\mathbb{Z}$ up to $5/2$, seventeen with
+endpoints in $\tfrac1{16}\mathbb{Z}$ up to $34$, and twenty-eight with integer endpoints. Part (b) is applied
+with $A=2074$. All the conditions are inequalities between natural numbers, after separating the positive and
+negative coefficients of $Q$. This proves $Q(t)>0$ for $t\ge 7887/4096$ and, with Lemma~\ref{lem:eig} and
+$f(0)=Q(0)<0$, Theorem~\ref{thm:main}.
+
+\begin{remark}
+Numerically the largest zero of $Q$ is $t^\ast=1.925274997\ldots$, just below $7887/4096=1.925537\ldots$, so that
+$A(f)^2=t^\ast/(2\pi)=0.306417\ldots$. The coefficients $r_k$ were obtained from a linear program on a grid of
+points, solved with HiGHS \cite{HiGHS}, followed by rounding to integers; that computation is not used in the proof.
+No claim is made that $Q$ is optimal among polynomials of its degree.
+\end{remark}
+
+\section{Formal verification}
+The proof is formalized in Lean~4 \cite{Lean} with Mathlib \cite{mathlib}, in the modules
+\texttt{FleetSignUncertaintyTheory}, \texttt{FleetSignUncertaintyData}, \texttt{FleetSignUncertaintyCert1}--\texttt{3}
+and \texttt{FleetSignUncertainty} of \cite{repo}.
+
+\smallskip
+\begin{center}
+\begin{tabular}{ll}
+Statement & Lean name (namespace \texttt{FleetSignUncertainty})\\\hline
+$A(g)$ & \texttt{lastSignChange}\\
+the constant & \texttt{signUncertaintyConstant}\\
+Lemma~\ref{lem:eig} & \texttt{eig\_hornerTP}\\
+Lemma~\ref{lem:leaf} & \texttt{leavesOK\_pos}, \texttt{tail\_pos}\\
+$Q>0$ on $[7887/4096,\infty)$ & \texttt{sig\_pos}\\
+Theorem~\ref{thm:main} & \texttt{signUncertaintyConstant\_le\_cert}, \texttt{signUncertaintyConstant\_lt}
+\end{tabular}
+\end{center}
+\smallskip
+
+\noindent In the formal statement the constant is the infimum of $A(f)A(\widehat f)$ over continuous, integrable,
+even $f:\R\to\R$ with $\widehat f$ integrable and real, $f(0)<0$, $\widehat f(0)<0$, and $f,\widehat f$ eventually
+nonnegative. This class is contained in the two classes of the introduction, so its infimum is at least
+$\mathbb{A}_+(1)^2$ and at least $C_{6.11}$; the bounds of Theorem~\ref{thm:main} follow because the function $f$
+belongs to all three. The identity \eqref{eq:raise} is derived from Mathlib's Fourier transform of the Gaussian and
+of derivatives. The identity $Q=\sum r_kT^k1$, the inequality $Q(0)<0$ and the $49$ certificates of
+Lemma~\ref{lem:leaf} are proved by \texttt{decide +kernel}, that is, by evaluation in the Lean kernel on natural
+numbers, without \texttt{native\_decide}. The theorems depend only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\subsection*{Acknowledgement}
+The Lean development and this note were prepared with the assistance of AI systems; every formal statement is
+checked by the Lean kernel.
+
+\begin{thebibliography}{99}
+\bibitem{BCK} J.~Bourgain, L.~Clozel and J.-P.~Kahane, Principe d'Heisenberg et fonctions positives,
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{60} (2010), 1215--1232.
+\bibitem{CDW} S.~Chung, W.~Du and W.~J.~Wesley, Autonomous mathematical discovery in an open-world multi-agent
+environment, arXiv:2608.23691, 2026.
+\bibitem{CG} H.~Cohn and F.~Gon\c{c}alves, An optimal uncertainty principle in twelve dimensions via modular forms,
+\emph{Invent. Math.} \textbf{217} (2019), 799--831.
+\bibitem{GGTW} B.~Georgiev, J.~G\'omez-Serrano, T.~Tao and A.~Z.~Wagner, Mathematical exploration and discovery at
+scale, arXiv:2511.02864, 2025.
+\bibitem{GOR} F.~Gon\c{c}alves, D.~Oliveira e Silva and J.~P.~G.~Ramos, New sign uncertainty principles,
+\emph{Discrete Anal.} (2023), Paper No.~9, 46~pp.
+\bibitem{GOSS} F.~Gon\c{c}alves, D.~Oliveira e Silva and S.~Steinerberger, Hermite polynomials, linear flows on the
+torus, and an uncertainty principle for roots, \emph{J. Math. Anal. Appl.} \textbf{451} (2017), 678--711.
+\bibitem{HiGHS} Q.~Huangfu and J.~A.~J.~Hall, Parallelizing the dual revised simplex method,
+\emph{Math. Program. Comput.} \textbf{10} (2018), 119--142.
+\bibitem{repo} J.~C.~Kerr, \emph{weil-gaussian-lean}, Lean~4 sources, \texttt{github.com/QuantQJ/weil-gaussian-lean};
+archived at doi:10.5281/zenodo.24578750.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proc. CPP 2020}, ACM, 2020, 367--381.
+\bibitem{Lean} L.~de~Moura and S.~Ullrich, The Lean~4 theorem prover and programming language, in
+\emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{Tomar} T.~S.~Tomar, Bounds for the sign uncertainty constant in dimension one, preprint, Zenodo, 2026,
+doi:10.5281/zenodo.23716092.
+\end{thebibliography}
+\end{document}

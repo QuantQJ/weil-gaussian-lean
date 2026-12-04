@@ -1,0 +1,12 @@
+FleetSignUncertainty.signUncertaintyConstant : ℝ
+FleetSignUncertainty.eig_hornerTP : ∀ (rs : List ℤ),
+  FleetSignUncertainty.IsEig 1 (FleetSignUncertainty.cE (FleetSignUncertainty.hornerTP rs))
+FleetSignUncertainty.sig_pos : ∀ (t : ℝ),
+  ↑7887 / ↑4096 ≤ t → 0 < FleetSignUncertainty.evalP (FleetSignUncertainty.sigP, FleetSignUncertainty.sigN) t
+FleetSignUncertainty.signUncertaintyConstant_le_cert : FleetSignUncertainty.signUncertaintyConstant ≤
+  ↑7887 / ↑4096 / (2 * Real.pi)
+FleetSignUncertainty.signUncertaintyConstant_lt : FleetSignUncertainty.signUncertaintyConstant < 0.30646
+'FleetSignUncertainty.eig_hornerTP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetSignUncertainty.sig_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetSignUncertainty.signUncertaintyConstant_le_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetSignUncertainty.signUncertaintyConstant_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
