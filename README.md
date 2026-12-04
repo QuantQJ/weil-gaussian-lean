@@ -24,7 +24,7 @@ audited theorem.
 ## Sign uncertainty constant
 
 `paper/sign_uncertainty.pdf` — J. C. Kerr, *An explicit upper bound for the sign uncertainty constant in
-dimension one, verified in Lean*. The sign uncertainty constant of Bourgain, Clozel and Kahane in dimension one
+dimension one, verified in Lean*. DOI: [10.5281/zenodo.24816541](https://doi.org/10.5281/zenodo.24816541). The sign uncertainty constant of Bourgain, Clozel and Kahane in dimension one
 (Problem 6.11 of Georgiev, Gómez-Serrano, Tao and Wagner) is at most `7887/(8192π) < 0.30646`.
 
 | Statement in the paper | Lean theorem |

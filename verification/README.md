@@ -39,7 +39,7 @@ lake env lean verification/PaperAxioms.lean
 ## Sign uncertainty paper
 
 Paper: J. C. Kerr, *An explicit upper bound for the sign uncertainty constant in dimension one, verified in Lean*
-(`paper/sign_uncertainty.pdf`).
+(`paper/sign_uncertainty.pdf`), DOI [10.5281/zenodo.24816541](https://doi.org/10.5281/zenodo.24816541).
 
 | | |
 |---|---|
