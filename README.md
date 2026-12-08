@@ -42,6 +42,31 @@ lake env lean verification/SignUncertaintyAxioms.lean
 
 Each `Cert` module takes about 20 minutes and about 10 GB of memory.
 
+## Unconditional consequences
+
+`unconditional/Unconditional.lean` imports module `Main` of L. Alpöge's Lean library of
+20 November 2026, which proves `riemannHypothesis` (Mathlib's `RiemannHypothesis`) and
+`LFunction_ne_zero_of_half_lt_re` (no zeros of Dirichlet L-functions to the right of 1/2), and
+applies the theorems of this repository to them. The statements below carry no hypothesis on zeros.
+
+| Lean theorem | Statement |
+|---|---|
+| `Unconditional.nonresidue_log_power` | for every `A > 2` there is `C` such that every odd prime `p` has a quadratic nonresidue `n ≤ C (log p)^A` |
+| `Unconditional.squarefree_error` | the number of squarefree `n ≤ x` is `6x/π² + O(x^(2/5+ε))` |
+| `Unconditional.heat_positivity` | the Gaussian zero sum is nonnegative for `0 < b ≤ 1` and all real `α` (Theorem 1, zero side) |
+| `Unconditional.gaussian_arithmetic_positivity` | the arithmetic side of the explicit formula is nonnegative on the same Gaussians |
+| `Unconditional.consequences` | the remaining equivalents collected in `AlpogeRHWiring.Consequences`, among them Weil positivity and `ψ(x) = x + O(x^(1/2+ε))` |
+
+These bounds are classical consequences of the two hypotheses (the nonresidue bound is Ankeny's,
+and sharper constants are known); what is here is a machine-checked derivation from the released
+proof. That library is pinned to Lean `v4.33.1` and Mathlib `0df444a3`, so `unconditional/` holds
+copies of the 172 source files of this repository that the five theorems use, adapted to that
+toolchain. `AlpogeRHWiring.lean` states each consequence with `RiemannHypothesis` as a hypothesis;
+its header was written before the import existed. `Unconditional.lean` was compiled with
+`lean --trust=0` against the library's compiled files on 8 December 2026; the output is
+`unconditional/BUILD-LOG.txt` (axioms `propext`, `Classical.choice`, `Quot.sound`). Alpöge's
+library is not redistributed here.
+
 ## Build
 
 Lean `v4.35.0` and Mathlib `v4.35.0` (see `lean-toolchain` and `lake-manifest.json`).
