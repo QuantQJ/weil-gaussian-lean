@@ -30,3 +30,10 @@ lean_lib OAI where
 lean_lib Kerr where
   srcDir := "."
   globs := #[.submodules `Kerr]
+
+-- The Dedekind zeta function of ℚ(√5): `dedekind/GoldenDedekind.lean` and its six imports
+-- (Mathlib only). `lake build Dedekind`.
+lean_lib Dedekind where
+  srcDir := "dedekind"
+  roots := #[`GoldenSeries, `Model, `DedekindRat, `GoldenIntegers, `GoldenSplitting, `IdealCount,
+            `GoldenDedekind]

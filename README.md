@@ -42,6 +42,37 @@ lake env lean verification/SignUncertaintyAxioms.lean
 
 Each `Cert` module takes about 20 minutes and about 10 GB of memory.
 
+## The Dedekind zeta function of ℚ(√5)
+
+`dedekind/` (Mathlib only, `lake build Dedekind`) proves, for every number field `K` of degree 2
+containing a square root of 5 and every `s` with `Re s > 1`,
+
+    NumberField.dedekindZeta K s = riemannZeta s * DirichletCharacter.LFunction χ₅ s
+
+(`GoldenDedekind.dedekindZeta_eq_zeta_mul_L`; `χ₅` is the quadratic character modulo 5), with the
+instance `K = ℚ[X]/(X² − 5)` (`dedekindZeta_QSqrtFive`).
+
+| File | Content |
+|---|---|
+| `GoldenIntegers.lean` | the ring of integers is `ℤ[θ]`, `θ² = θ + 1` |
+| `GoldenSplitting.lean` | a prime `p` splits, is inert or ramifies according to `χ₅(p) = 1, −1, 0` (Kummer–Dedekind and quadratic reciprocity) |
+| `IdealCount.lean` | the number of ideals of norm `n` is multiplicative, and its values at prime powers in each of the three cases |
+| `GoldenSeries.lean` | a sequence with `a(n) = Σ_{d∣n} χ₅(d)` has Dirichlet series `ζ(s)·L(s, χ₅)` |
+| `DedekindRat.lean` | `dedekindZeta ℚ s = riemannZeta s` for `Re s > 1` |
+| `GoldenDedekind.lean` | the identity, and `dedekind_quotient`: there is an entire `g` with `g · ζ_ℚ = ζ_K` on `Re s > 1` (the case `k = ℚ`, `K = ℚ(√5)` of the quotient form of Dedekind's conjecture) |
+
+`unconditional/UnconditionalThree.lean` joins this to the library of the next section:
+`Unconditional.dedekind_golden_critical_line` states that `ζ(s)·L(s, χ₅)` equals `ζ_K(s)` for
+`Re s > 1` and that all its zeros with `0 < Re s < 1` have real part `1/2`. The seven files of
+`dedekind/` compile unchanged on that library's toolchain; the output of the `--trust=0` build of
+8 December 2026 is `unconditional/BUILD-LOG-3.txt`.
+
+The identity is classical. A Lean proof of `ζ_K = ζ·L(χ_D)` for quadratic fields is described in
+I. Kimura, arXiv:2610.21511 (repository `iwaokimura/cln-imq-2k`, built on the TauCeti and AINTLIB
+libraries), and the extended Riemann hypothesis for totally real fields is the subject of
+arXiv:2612.00545. The proof here uses Mathlib alone and was written independently of both; neither
+was compared line by line.
+
 ## Unconditional consequences
 
 `unconditional/Unconditional.lean` imports module `Main` of L. Alpöge's Lean library of

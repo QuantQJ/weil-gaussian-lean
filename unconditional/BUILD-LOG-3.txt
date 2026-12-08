@@ -1,0 +1,33 @@
+Tue Dec  8 13:07:51 CST 2026
+== GoldenSeries
+'GoldenSeries.LSeries_eq_zeta_mul_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+== Model
+exit=0
+== DedekindRat
+'GoldenDedekind.dedekindZeta_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+== GoldenIntegers
+'GoldenDedekind.golden_adjoin_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenDedekind.golden_minpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+== GoldenSplitting
+'GoldenDedekind.split_of_chi_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenDedekind.inert_of_chi_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenDedekind.ramified_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+== IdealCount
+'GoldenDedekind.idealCount_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenDedekind.idealCount_prime_pow_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenDedekind.idealCount_prime_pow_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+== GoldenDedekind
+'GoldenDedekind.dedekindZeta_eq_zeta_mul_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenDedekind.dedekindZeta_QSqrtFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenDedekind.dedekind_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+== UnconditionalThree
+'Unconditional.dedekind_golden_critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unconditional.dedekind_QSqrtFive_critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+Tue Dec  8 13:11:21 CST 2026
