@@ -121,6 +121,11 @@ lake build FleetPrimePoleBoundRH FleetHeatPositivityRH FleetTwoPointConvexity Fl
 
 `verification/` holds the build logs and the axiom printouts for the theorems cited in the two papers.
 
+## Feedback
+
+- If you know an earlier statement, proof or formalization of a result here, please [open an issue](https://github.com/QuantQJ/weil-gaussian-lean/issues/new) with the reference.
+- Reports of an error, a gap in a proof, or a statement that does not say what this README claims are welcome the same way.
+
 ## License
 
 Lean sources: Apache-2.0. Third-party code and credits are listed in `NOTICE`.
