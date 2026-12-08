@@ -1,0 +1,6 @@
+Tue Dec  8 12:38:17 CST 2026
+'Unconditional.golden_critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unconditional.arithmetic_two_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unconditional.arithmetic_two_interval_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+Tue Dec  8 12:41:35 CST 2026

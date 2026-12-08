@@ -56,15 +56,17 @@ applies the theorems of this repository to them. The statements below carry no h
 | `Unconditional.heat_positivity` | the Gaussian zero sum is nonnegative for `0 < b ≤ 1` and all real `α` (Theorem 1, zero side) |
 | `Unconditional.gaussian_arithmetic_positivity` | the arithmetic side of the explicit formula is nonnegative on the same Gaussians |
 | `Unconditional.consequences` | the remaining equivalents collected in `AlpogeRHWiring.Consequences`, among them Weil positivity and `ψ(x) = x + O(x^(1/2+ε))` |
+| `Unconditional.golden_critical_line` | every zero of `ζ(s)·L(s, χ₅)` in the open critical strip has real part `1/2` (`χ₅` the quadratic character mod 5; `UnconditionalTwo.lean`) |
+| `Unconditional.arithmetic_two_interval` | the arithmetic inequality of P. Danesh's two-interval criterion (arXiv, 7 November 2026) holds for every admissible width (`UnconditionalTwo.lean`) |
 
 These bounds are classical consequences of the two hypotheses (the nonresidue bound is Ankeny's,
 and sharper constants are known); what is here is a machine-checked derivation from the released
 proof. That library is pinned to Lean `v4.33.1` and Mathlib `0df444a3`, so `unconditional/` holds
-copies of the 172 source files of this repository that the five theorems use, adapted to that
-toolchain. `AlpogeRHWiring.lean` states each consequence with `RiemannHypothesis` as a hypothesis;
+copies of the source files of this repository that these theorems use, adapted to that
+toolchain, and thirteen files (`FleetGoldenHeckeBridge`, `FleetDanesh*`) that appear only here. `AlpogeRHWiring.lean` states each consequence with `RiemannHypothesis` as a hypothesis;
 its header was written before the import existed. `Unconditional.lean` was compiled with
 `lean --trust=0` against the library's compiled files on 8 December 2026; the output is
-`unconditional/BUILD-LOG.txt` (axioms `propext`, `Classical.choice`, `Quot.sound`). Alpöge's
+`unconditional/BUILD-LOG.txt` and `BUILD-LOG-2.txt` (axioms `propext`, `Classical.choice`, `Quot.sound`). Alpöge's
 library is not redistributed here.
 
 ## Build
