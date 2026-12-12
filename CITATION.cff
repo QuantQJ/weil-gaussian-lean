@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "weil-gaussian-lean"
+abstract: "Lean 4 formalization of Weil's explicit formula and Gaussian criteria for the Riemann hypothesis, with the accompanying paper."
+type: software
+authors:
+  - family-names: Kerr
+    given-names: "James Campbell Ross Stuart"
+license: Apache-2.0
+repository-code: "https://github.com/QuantQJ/weil-gaussian-lean"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24578750"
+    description: "Lean sources at tag v1.1"
+preferred-citation:
+  type: article
+  title: "A Gaussian form of Weil's positivity criterion for the Riemann hypothesis"
+  authors:
+    - family-names: Kerr
+      given-names: "James Campbell Ross Stuart"
+  year: 2026
+  doi: "10.5281/zenodo.24578252"
