@@ -80,6 +80,9 @@ was compared line by line.
 `LFunction_ne_zero_of_half_lt_re` (no zeros of Dirichlet L-functions to the right of 1/2), and
 applies the theorems of this repository to them. The statements below carry no hypothesis on zeros.
 
+The sources at tag `v1.6`, which contain these results and the Dedekind section above, are archived at
+DOI: [10.5281/zenodo.25110187](https://doi.org/10.5281/zenodo.25110187).
+
 | Lean theorem | Statement |
 |---|---|
 | `Unconditional.nonresidue_log_power` | for every `A > 2` there is `C` such that every odd prime `p` has a quadratic nonresidue `n ≤ C (log p)^A` |
