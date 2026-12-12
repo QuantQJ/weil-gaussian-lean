@@ -6,6 +6,7 @@ type: software
 authors:
   - family-names: Kerr
     given-names: "James Campbell Ross Stuart"
+    orcid: "https://orcid.org/0009-0004-3746-0251"
 license: Apache-2.0
 repository-code: "https://github.com/QuantQJ/weil-gaussian-lean"
 identifiers:
@@ -18,5 +19,6 @@ preferred-citation:
   authors:
     - family-names: Kerr
       given-names: "James Campbell Ross Stuart"
+      orcid: "https://orcid.org/0009-0004-3746-0251"
   year: 2026
   doi: "10.5281/zenodo.24578252"
