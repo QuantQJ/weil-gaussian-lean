@@ -12,6 +12,7 @@ which this file imports.  Lean 4.33.1, the toolchain of that library.
 namespace Unconditional
 
 open GaussianTest OffLineDetection Reduction ZeroSumLimit TraceInterface
+open scoped CompactlySupported Convolution ContDiff
 
 /-- The least quadratic nonresidue modulo an odd prime `p` is at most `C (log p)^A`,
 for every `A > 2`. -/
@@ -52,6 +53,14 @@ theorem squarefree_error :
         C * x ^ (2 / 5 + ε) :=
   AlpogeRHWiring.squarefreeError riemannHypothesis
 
+/-- The right-hand side of Formal Conjectures' `weil_positivity_criterion`, with no hypothesis
+(`RiemannHypothesis.weil_positivity_criterion_rhs` there). -/
+theorem weil_positivity_criterion_rhs {g : C_c(ℝ, ℝ)} (hg : ContDiff ℝ ∞ g)
+    (h : FleetWeilCriterion.IsTestFunction g) :
+    FleetWeilCriterion.weilArchimedean (g ⋆ fun x ↦ g (-x)) +
+      ∑' p : Nat.Primes, FleetWeilCriterion.weilNonArchimedean p (g ⋆ fun x ↦ g (-x)) ≤ 0 :=
+  consequences.weilPositivity g hg h
+
 end Unconditional
 
 #print axioms Unconditional.nonresidue_log_power
@@ -59,3 +68,4 @@ end Unconditional
 #print axioms Unconditional.heat_positivity
 #print axioms Unconditional.gaussian_arithmetic_positivity
 #print axioms Unconditional.squarefree_error
+#print axioms Unconditional.weil_positivity_criterion_rhs

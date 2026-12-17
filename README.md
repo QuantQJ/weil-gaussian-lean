@@ -88,6 +88,7 @@ DOI: [10.5281/zenodo.25110187](https://doi.org/10.5281/zenodo.25110187).
 | `Unconditional.nonresidue_log_power` | for every `A > 2` there is `C` such that every odd prime `p` has a quadratic nonresidue `n ≤ C (log p)^A` |
 | `Unconditional.squarefree_error` | the number of squarefree `n ≤ x` is `6x/π² + O(x^(2/5+ε))` |
 | `Unconditional.heat_positivity` | the Gaussian zero sum is nonnegative for `0 < b ≤ 1` and all real `α` (Theorem 1, zero side) |
+| `Unconditional.weil_positivity_criterion_rhs` | the right-hand side of Formal Conjectures' `weil_positivity_criterion`, for every smooth compactly supported test function `g` (compiled 17 December 2026, same build, standard axioms) |
 | `Unconditional.gaussian_arithmetic_positivity` | the arithmetic side of the explicit formula is nonnegative on the same Gaussians |
 | `Unconditional.consequences` | the remaining equivalents collected in `AlpogeRHWiring.Consequences`, among them Weil positivity and `ψ(x) = x + O(x^(1/2+ε))` |
 | `Unconditional.golden_critical_line` | every zero of `ζ(s)·L(s, χ₅)` in the open critical strip has real part `1/2` (`χ₅` the quadratic character mod 5; `UnconditionalTwo.lean`) |
