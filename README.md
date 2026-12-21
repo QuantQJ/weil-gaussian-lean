@@ -166,6 +166,9 @@ completion assuming the Riemann hypothesis, identifies it with the weighted `ℓ
 eigenvalues (Section 6). The files here are a Lean formalization of that picture on top of the
 formalized Riemann hypothesis, with the uniqueness and resolvent statements above.
 
+The sources at tag `v1.8`, which contain this section, are archived at
+DOI: [10.5281/zenodo.25467654](https://doi.org/10.5281/zenodo.25467654).
+
 Compiled with Lean `v4.34.1` on 21 December 2026 (UTC); the output is `hilbert-polya/BUILD-LOG.txt`
 (axioms `propext`, `Classical.choice`, `Quot.sound`). To repeat it, build that module in a checkout
 of OpenAI's repository and run `OAI_LEAN=<checkout>/lean sh hilbert-polya/build.sh`. OpenAI's
