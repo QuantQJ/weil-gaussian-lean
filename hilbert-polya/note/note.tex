@@ -1,0 +1,150 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[margin=1.15in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title[The Hilbert space of the Weil form in Lean]{A Lean formalization of the Hilbert space of the Weil form and its self-adjoint operator}
+\author{James Campbell Ross Stuart Kerr}
+\date{21 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Suzuki showed that, under the Riemann hypothesis, the completion of the test functions on the real
+line with respect to the Hermitian form of the Weil distribution is a Hilbert space on which
+$\psi\mapsto i\psi'$ is a self-adjoint operator whose eigenvalues are the ordinates of the zeros of
+$\zeta$, each simple. We formalize this picture in Lean~4 with Mathlib on top of a formalized proof
+of the Riemann hypothesis, so that the Lean statements carry no hypothesis. The form is taken from
+the prime side of Weil's explicit formula. Two statements are added: a self-adjoint operator that
+acts as $\psi\mapsto i\psi'$ on test functions is unique, and the resolvent is bounded away from
+the zeros.
+\end{abstract}
+
+\maketitle
+
+\section{Statement}
+
+A \emph{test function} is a smooth, compactly supported $a:\R\to\R$ with
+$\int a(x)e^{x/2}\,dx=\int a(x)e^{-x/2}\,dx=0$. Let $W$ be the functional on the prime side of
+Weil's explicit formula, the archimedean term plus the sum over primes, as written in
+\cite{FC} (\lean{FleetWeilCriterion.weilSum} in the Lean files). Put
+\[
+Q(a)=-W\bigl(a\ast\check a\bigr),\quad \check a(x)=a(-x),\qquad
+B(a,b)=\tfrac12\bigl(Q(a+b)-Q(a)-Q(b)\bigr).
+\]
+On complex test functions $F=a+ib$ define
+$\langle F,G\rangle=B(a,c)+B(b,d)+i\bigl(B(a,d)-B(b,c)\bigr)$ for $G=c+id$.
+Let $\cH$ be the completion; its definition uses $W$ only. Write $[a]\in\cH$ for the class of $a$.
+
+\begin{theorem}[\lean{HilbertPolya.hilbertPolya\_prime}]\label{main}
+\begin{enumerate}
+\item $\langle [a],[b]\rangle=B(a,b)$, and the classes $[a]$ span a dense subspace of $\cH$.
+\item There is a self-adjoint operator $A$ on $\cH$ (a \lean{LinearPMap} with $A^\dagger=A$) whose
+domain contains every $[a]$, with $A[a]=i\,[a']$.
+\item If $S$ is a self-adjoint operator on $\cH$ whose domain contains every $[a]$ and
+$S[a]=i\,[a']$ for all $a$, then $S=A$.
+\item $\mu\in\C$ is an eigenvalue of $A$ if and only if $\tfrac12+i\mu$ is a nontrivial zero of
+$\zeta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[\lean{primeOperator\_eigenspace\_one}, \lean{primeOperator\_resolvent},
+\lean{equivZ}]\label{more}
+Two eigenvectors of $A$ for the same eigenvalue are proportional. If $\tfrac12+i\mu$ is not a
+nontrivial zero, then $A-\mu$ maps the domain of $A$ onto $\cH$ and has a bounded inverse. There is
+a unitary map from $\cH$ onto $\ell^2(Z)$, $Z$ the set of nontrivial zeros, sending $[a]$ to
+$\bigl(\sqrt{m_\rho}\,\widehat a(\gamma_\rho)\bigr)_{\rho\in Z}$ and $A$ to multiplication by
+$\gamma_\rho$, where $\rho=\tfrac12+i\gamma_\rho$, $m_\rho$ is the order of $\rho$ and
+$\widehat a(z)=\int a(u)e^{izu}\,du$.
+\end{proposition}
+
+\section{Relation to earlier work}
+
+The mathematics of Theorem~\ref{main}(1), (2), (4) and of the first and third statements of
+Proposition~\ref{more} is in Suzuki \cite{Suzuki}, under the Riemann hypothesis: the completion
+$\cH_W$ of $C_c^\infty(\R)$ for the Weil Hermitian form, its identification with the weighted
+sequence space over the zeros (Lemma~5.4 there), and the Hilbert--P\'olya space
+$(\cH_W,A_{W,\pi/2})$ with simple eigenvalues (Section~6 there), obtained from de~Branges' theory
+of the space $\cH(E_\xi)$ and the family of self-adjoint extensions of multiplication by the
+independent variable. Weil's criterion is in \cite{Weil}; the Hermitian form on a finite interval
+was studied by Yoshida \cite{Yoshida}.
+
+What this note adds is the following.
+\begin{itemize}
+\item The statements are checked by the Lean kernel, and they are unconditional because they are
+built on a formalized proof of the Riemann hypothesis \cite{OAI}.
+\item The form is defined from the prime side, on test functions that annihilate the pole terms;
+the explicit formula, also formalized, converts it to the sum over zeros.
+\item Part (3) of Theorem~\ref{main}: the test functions determine the self-adjoint operator. In
+\cite{Suzuki} the operator is one member of a one-parameter family of self-adjoint extensions.
+\item The resolvent statement of Proposition~\ref{more}.
+\end{itemize}
+
+\begin{remark}
+Once the Riemann hypothesis is known, a self-adjoint operator on $\ell^2(Z)$ with eigenvalues
+$\gamma_\rho$ exists trivially. The content of Theorem~\ref{main} is the identification of that
+space with the completion for the Weil form, the density of the test functions and the uniqueness.
+The theorem uses the Riemann hypothesis as an input and gives no independent proof of it.
+\end{remark}
+
+\section{Outline of the proof}
+
+\emph{Norm identity.} For a test function $a$, the formalized explicit formula gives
+$Q(a)=\sum_{\rho}m_\rho\,|\widehat a(\gamma_\rho)|^2$; here the Riemann hypothesis is used to know
+that $\gamma_\rho$ is real. So $U a=(\sqrt{m_\rho}\,\widehat a(\gamma_\rho))_\rho$ lies in
+$\ell^2(Z)$ and $\|Ua\|^2=Q(a)$. The symmetry $m_{\bar\rho}=m_\rho$ (\lean{zetaOrder\_conj}) makes
+$\langle Ua,Ub\rangle$ real, hence equal to $B(a,b)$.
+
+\emph{Density.} Let $w=(w_\rho)$ pair to zero with every $Ua$. Replacing $a$ by its translates
+$a(\cdot-s)$ multiplies $\widehat a(\gamma_\rho)$ by $e^{i\gamma_\rho s}$, so
+$\sum_\rho c_\rho e^{-i\gamma_\rho s}=0$ for all real $s$, with $(c_\rho)$ absolutely summable.
+An averaging lemma (\lean{tsum\_fiber\_eq\_zero}, Mathlib only) gives $c_\rho=0$ for each $\rho$;
+choosing $a$ with $\widehat a(\gamma_\rho)\ne0$ gives $w_\rho=0$.
+
+\emph{Operator.} Multiplication by $\gamma_\rho$ on $\ell^2(Z)$, with its maximal domain, is
+self-adjoint, and $\widehat{a'}(z)=-iz\,\widehat a(z)$ gives $T(Ua)=i\,U(a')$.
+
+\emph{Uniqueness.} If $S$ is self-adjoint and $S(Ua)=iU(a')$, then for $y$ in the domain of $S$ the
+sequence $\gamma_\rho y_\rho-(Sy)_\rho$ pairs to zero with every $Ua$, so it vanishes by the same
+separation argument; thus $S\subseteq T$, and $T\subseteq S^\dagger=S$.
+
+\emph{Transport.} $U$ extends to a unitary map $\cH\to\ell^2(Z)$ (isometry with dense range), and
+self-adjointness, eigenvalues, simplicity and the resolvent are carried across
+(\lean{transport\_isSelfAdjoint}). The resolvent bound uses the finiteness of the set of zeros in a
+bounded region.
+
+\section{The Lean files}
+
+Repository \url{https://github.com/QuantQJ/weil-gaussian-lean}, directory \lean{hilbert-polya/},
+tag \lean{v1.8}; archived at \href{https://doi.org/10.5281/zenodo.25467654}{doi:10.5281/zenodo.25467654}.
+Fifteen files, about 1900 lines, together with 65 files of the same repository that contain the
+explicit formula and the Weil criterion. They compile with Lean~4.34.1 against \cite{OAI} at commit
+\lean{0a7d702b}; \lean{\#print axioms} reports \lean{propext}, \lean{Classical.choice},
+\lean{Quot.sound}. The build output is \lean{hilbert-polya/BUILD-LOG.txt}.
+
+\begin{thebibliography}{9}
+\bibitem{FC} Google DeepMind, \emph{Formal Conjectures},
+\url{https://github.com/google-deepmind/formal-conjectures}, file
+\lean{FormalConjectures/Paper/RiemannHypothesisEquivalents.lean}.
+\bibitem{OAI} OpenAI, \emph{math}, Lean repository, module
+\lean{OAI.NumberTheory.ExtendedRiemannHypothesis.Main}, December 2026,
+\url{https://github.com/openai/math}.
+\bibitem{Suzuki} M. Suzuki, \emph{On the Hilbert space derived from the Weil distribution},
+Canad. J. Math. (2025), 1--24, \href{https://doi.org/10.4153/S0008414X25101739}{doi:10.4153/S0008414X25101739}.
+\bibitem{Weil} A. Weil, \emph{Sur les ``formules explicites'' de la th\'eorie des nombres premiers},
+Comm. S\'em. Math. Univ. Lund, Tome Suppl. (1952), 252--265.
+\bibitem{Yoshida} H. Yoshida, \emph{On Hermitian forms attached to zeta functions}, Adv. Stud. Pure
+Math. 21 (1992), 281--325.
+\end{thebibliography}
+
+\end{document}
