@@ -104,6 +104,37 @@ its header was written before the import existed. `Unconditional.lean` was compi
 `unconditional/BUILD-LOG.txt` and `BUILD-LOG-2.txt` (axioms `propext`, `Classical.choice`, `Quot.sound`). Alpöge's
 library is not redistributed here.
 
+## A Hilbert–Pólya operator
+
+`hilbert-polya/` imports module `OAI.NumberTheory.ExtendedRiemannHypothesis.Main` of OpenAI's
+[`math`](https://github.com/openai/math) repository (commit `0a7d702b`), which proves
+`riemannHypothesis` (Mathlib's `RiemannHypothesis`), together with 65 top-level files of this
+repository, unchanged. The statements below carry no hypothesis on zeros.
+
+The nontrivial zeros are indexed with multiplicity by `ZeroSumLimit.Index`; `height x` is the real
+number with `x`-th zero `= 1/2 + i·height x`. The operator is multiplication by `height` on
+`ℓ²(Index)`, with domain the vectors `f` for which `height · f` is again in `ℓ²`.
+
+| Lean theorem | Statement |
+|---|---|
+| `HilbertPolya.exists_selfAdjoint_operator` | there is a self-adjoint operator `A` on `ℓ²(Index)` (`A† = A`, Mathlib's `IsSelfAdjoint` for `LinearPMap`) such that `μ` is an eigenvalue of `A` exactly when `ζ(1/2 + iμ) = 0`, `1/2 + iμ` is not a trivial zero and is not `1` |
+| `HilbertPolya.hilbertPolya` | the operator above is self-adjoint, has those eigenvalues, and its spectrum satisfies the explicit formula (`TraceInterface.RealSpectrumRealizes`) |
+| `HilbertPolya.eigenvalue_real` | every eigenvalue is real |
+| `HilbertPolya.norm_sq_spectral` | for real smooth compactly supported `g` with `∫ g(x) e^{±x/2} dx = 0`: `‖(ft g (height x))ₓ‖² = −W(g ⋆ g(−·))`, where `W` is Formal Conjectures' Weil functional (`FleetWeilCriterion.weilSum`: the archimedean term plus a sum over primes) |
+| `HilbertPolya.operator_spectral` | the operator sends the vector of `g` to `i` times the vector of `g′` |
+| `HilbertPolya.fiber_sum_eq_zero` | a vector of `ℓ²(Index)` orthogonal to the vectors of all such `g` has zero sum over the indices of each zero |
+| `HilbertPolya.tsum_fiber_eq_zero` | (Mathlib only) if `Σₓ aₓ e^{iθₓs} = 0` for every real `s` and `Σₓ ‖aₓ‖ < ∞`, then for each `θ₀` the `aₓ` with `θₓ = θ₀` sum to zero |
+
+So on the test functions with the form `g ↦ −W(g ⋆ g(−·))`, which is defined from the primes and
+the archimedean term, the map `g ↦ i g′` is carried isometrically to multiplication by the heights
+of the zeros, and the image spans, up to closure, the vectors that are constant on the indices of
+each zero.
+
+Compiled with Lean `v4.34.1` on 21 December 2026 (UTC); the output is `hilbert-polya/BUILD-LOG.txt`
+(axioms `propext`, `Classical.choice`, `Quot.sound`). To repeat it, build that module in a checkout
+of OpenAI's repository and run `OAI_LEAN=<checkout>/lean sh hilbert-polya/build.sh`. OpenAI's
+library is not redistributed here.
+
 ## Build
 
 Lean `v4.35.0` and Mathlib `v4.35.0` (see `lean-toolchain` and `lake-manifest.json`).

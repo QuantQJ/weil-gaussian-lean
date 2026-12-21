@@ -1,0 +1,513 @@
+Mon Dec 21 00:17:16 UTC 2026
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+== ExplicitFormula
+ExplicitFormula.lean:66:19: warning: `if_false` has been deprecated: Use `ite_false` instead
+== Reduction
+Reduction.lean:107:8: warning: Overlapping instance parameters in `hilbert_polya_reduction_selfAdjoint`:
+
+⚠️ `[CStarAlgebra A]` and `[StarModule ℂ A]` each imply `[StarModule ℂ A]`.
+💡️ Of these, `[StarModule ℂ A]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+== HorizontalDecay
+== TestFunctions
+TestFunctions.lean:388:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+== GaussianTest
+GaussianTest.lean:229:14: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abs_of_pos hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+GaussianTest.lean:357:33: warning: This simp argument is unused:
+  Complex.mul_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pow_two, Complex.mul_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+GaussianTest.lean:445:41: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+GaussianTest.lean:613:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+GaussianTest.lean:615:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+== Residue
+Residue.lean:134:6: warning: `intervalIntegral.integral_finset_sum` has been deprecated: Use `intervalIntegral.integral_finsetSum` instead
+Residue.lean:134:52: warning: `intervalIntegral.integral_finset_sum` has been deprecated: Use `intervalIntegral.integral_finsetSum` instead
+Residue.lean:135:4: warning: `intervalIntegral.integral_finset_sum` has been deprecated: Use `intervalIntegral.integral_finsetSum` instead
+Residue.lean:136:4: warning: `intervalIntegral.integral_finset_sum` has been deprecated: Use `intervalIntegral.integral_finsetSum` instead
+== RectangleWinding
+== RectangleResidue
+== LogDerivResidue
+== ZetaLogDerivPole
+== ZetaStrip
+ZetaStrip.lean:37:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+ZetaStrip.lean:58:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+== ContourShift
+ContourShift.lean:97:54: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_re, ofReal_re, mul_re, ofReal_im, I_re, I_im, mul_zero, mul_one, sub_zero, add_zero, add_im,
+    mul_im, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ContourShift.lean:110:54: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_re, ofReal_re, mul_re, ofReal_im, I_re, I_im, mul_zero, mul_one, sub_zero, add_zero, add_im,
+    mul_im, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ContourShift.lean:123:54: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_re, ofReal_re, mul_re, ofReal_im, I_re, I_im, mul_zero, mul_one, sub_zero, add_zero, add_im,
+    mul_im, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ContourShift.lean:136:54: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_re, ofReal_re, mul_re, ofReal_im, I_re, I_im, mul_zero, mul_one, sub_zero, add_zero, add_im,
+    mul_im, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== ZerosCountable
+== PrincipalPartDischarge
+PrincipalPartDischarge.lean:64:17: warning: This simp argument is unused:
+  ZetaLogDerivPole.Gammaℝ_inv_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [zetaNum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PrincipalPartDischarge.lean:161:5: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PrincipalPartDischarge.lean:175:8: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+PrincipalPartDischarge.lean:271:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PrincipalPartDischarge.lean:275:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PrincipalPartDischarge.lean:313:34: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PrincipalPartDischarge.lean:316:76: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+== SegmentIntegrability
+SegmentIntegrability.lean:69:29: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+SegmentIntegrability.lean:117:40: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_zero, add_zero, add_im,
+    mul_im, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SegmentIntegrability.lean:131:40: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_zero, add_zero, add_im,
+    mul_im, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SegmentIntegrability.lean:145:40: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_zero, add_zero, add_im,
+    mul_im, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SegmentIntegrability.lean:159:40: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_zero, add_zero, add_im,
+    mul_im, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== Jensen
+Jensen.lean:129:6: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Jensen.lean:388:5: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+Jensen.lean:397:6: warning: `intervalIntegral.integral_finset_sum` has been deprecated: Use `intervalIntegral.integral_finsetSum` instead
+Jensen.lean:601:31: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Jensen.lean:603:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Jensen.lean:620:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Jensen.lean:628:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Jensen.lean:630:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Jensen.lean:635:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Jensen.lean:639:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+== FiniteZeros
+FiniteZeros.lean:97:37: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FiniteZeros.lean:97:50: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+== ZetaConj
+== ZeroSymmetry
+ZeroSymmetry.lean:99:4: warning: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+== ZetaGrowth
+ZetaGrowth.lean:222:40: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+ZetaGrowth.lean:327:27: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+== ZeroSumConvergence
+ZeroSumConvergence.lean:67:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+== ZeroDensity
+ZeroDensity.lean:330:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+ZeroDensity.lean:281:26: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ZeroDensity.lean:284:26: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ZeroDensity.lean:300:32: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ZeroDensity.lean:467:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+== ZetaGrowthNeg
+ZetaGrowthNeg.lean:227:40: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+ZetaGrowthNeg.lean:300:27: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+== ZetaLowerBound
+== ZeroDensityUnconditional
+== ZeroAvoidingHeights
+ZeroAvoidingHeights.lean:107:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+== PartialFractions
+PartialFractions.lean:260:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+PartialFractions.lean:395:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PartialFractions.lean:396:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PartialFractions.lean:412:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PartialFractions.lean:425:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+== LogDerivSegmentBound
+LogDerivSegmentBound.lean:174:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+LogDerivSegmentBound.lean:371:35: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LogDerivSegmentBound.lean:374:35: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LogDerivSegmentBound.lean:396:41: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LogDerivSegmentBound.lean:466:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+LogDerivSegmentBound.lean:593:16: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+== ZetaGrowthEM3
+== SegmentBoundUnconditional
+== HorizontalVanishingSeq
+== ZeroSumLimit
+ZeroSumLimit.lean:72:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+ZeroSumLimit.lean:101:57: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+ZeroSumLimit.lean:365:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+ZeroSumLimit.lean:316:26: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ZeroSumLimit.lean:319:26: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ZeroSumLimit.lean:335:32: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ZeroSumLimit.lean:457:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+ZeroSumLimit.lean:621:13: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+ZeroSumLimit.lean:702:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+ZeroSumLimit.lean:704:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+ZeroSumLimit.lean:724:13: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+ZeroSumLimit.lean:766:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ZeroSumLimit.lean:775:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ZeroSumLimit.lean:776:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+== LeftLineBound
+LeftLineBound.lean:130:28: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LeftLineBound.lean:229:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+== PrimeSideLaplace
+== ExplicitFormulaZeroSide
+== TraceInterface
+== GaussianTraceFormula
+GaussianTraceFormula.lean:108:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+GaussianTraceFormula.lean:133:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+GaussianTraceFormula.lean:265:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+GaussianTraceFormula.lean:279:29: warning: `if_true` has been deprecated: Use `ite_true` instead
+GaussianTraceFormula.lean:282:29: warning: `if_false` has been deprecated: Use `ite_false` instead
+GaussianTraceFormula.lean:283:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+GaussianTraceFormula.lean:351:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+GaussianTraceFormula.lean:361:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+GaussianTraceFormula.lean:364:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+== RealSideBound
+RealSideBound.lean:36:13: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+== ExpSumLowerBound
+ExpSumLowerBound.lean:76:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+ExpSumLowerBound.lean:95:10: warning: `intervalIntegral.integral_finset_sum` has been deprecated: Use `intervalIntegral.integral_finsetSum` instead
+ExpSumLowerBound.lean:130:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+ExpSumLowerBound.lean:133:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+ExpSumLowerBound.lean:137:8: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ExpSumLowerBound.lean:150:2: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+== OffLineDetection
+OffLineDetection.lean:73:16: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OffLineDetection.lean:91:13: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OffLineDetection.lean:98:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OffLineDetection.lean:122:6: warning: This simp argument is unused:
+  Complex.mul_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vE, thetaE, sq, Complex.neg_im, Complex.mul_im, Complex.sub_re, Complex.sub_im, Complex.ofReal_re,
+    Complex.ofReal_im, Complex.add_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OffLineDetection.lean:184:18: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+== TraceRealizationRH
+TraceRealizationRH.lean:53:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+== FleetWeilCriterion
+== FleetWeilConvolution
+== FleetGammaFiniteProduct
+== FleetDigammaSeries
+== FleetGammaIdentification
+== FleetDigammaGrowth
+== FleetGammaGrowth
+FleetGammaGrowth.lean:33:32: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [_root_.abs_of_nonneg hσ0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== FleetTangentBound
+== FunctionalEqLogDeriv
+== GammaExplicitFormula
+== FleetKernelGrowth
+FleetKernelGrowth.lean:23:10: warning: This simp argument is unused:
+  norm_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abs_of_pos Real.pi_pos]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== FleetGammaPole
+'FleetGammaPole.exists_analytic_regular_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetGammaPole.exists_analytic_regular_part_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetGammaPole.analyticAt_gammaKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetGammaPole.exists_analytic_regular_part_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+== FleetGammaContour
+'FleetGammaContour.exists_analytic_weighted_regular_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetGammaContour.segmentIntegrable_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetGammaContour.gamma_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+== FleetGammaDuplication
+== FleetGammaConjugation
+'FleetGammaConjugation.deriv_Gamma_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetGammaConjugation.logDeriv_Gamma_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+== FleetGammaReflection
+== FleetGammaKernel
+== FleetGammaContourLimit
+'FleetGammaContourLimit.archimedean_eq_digamma_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetGammaContourLimit.integrable_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetGammaContourLimit.horizontal_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+== FleetStandardExplicitFormula
+== FleetFourierNormalization
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+FleetFourierNormalization.lean:28:2: warning: Unused tactic linter: `congr 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+== FleetSeparatedExplicitFormula
+== FleetWeilArchimedean
+== FleetWeilNonArch
+FleetWeilNonArch.lean:70:19: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+== FleetWeilPositivity
+== hilbert-polya/MultOp
+'HilbertPolya.isSelfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertPolya.eigenvalue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+== hilbert-polya/HilbertPolya
+'HilbertPolya.hilbertPolya' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertPolya.exists_selfAdjoint_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+== hilbert-polya/Arithmetic
+'HilbertPolya.norm_sq_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertPolya.operator_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+== hilbert-polya/Fiber
+hilbert-polya/Fiber.lean:144:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+hilbert-polya/Fiber.lean:144:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'HilbertPolya.tsum_fiber_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+== hilbert-polya/Density
+'HilbertPolya.fiber_sum_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD OK
+exit 0
+Mon Dec 21 00:23:11 UTC 2026
