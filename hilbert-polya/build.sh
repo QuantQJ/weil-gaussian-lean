@@ -21,7 +21,7 @@ for m in $(cat "$HERE/order.txt"); do
   echo "== $m"
   LEAN_PATH="$LP:$OUT" "$LEAN" --root="$ROOT" -o "$OUT/$m.olean" "$ROOT/$m.lean"
 done
-for m in MultOp HilbertPolya Arithmetic Fiber Density; do
+for m in MultOp HilbertPolya Arithmetic Fiber Density Symmetry Simple Gram Full Main Prime Space Transport PrimeOperator Spectrum; do
   echo "== hilbert-polya/$m"
   LEAN_PATH="$LP:$OUT" "$LEAN" --root="$HERE" -o "$OUT/$m.olean" "$HERE/$m.lean"
 done

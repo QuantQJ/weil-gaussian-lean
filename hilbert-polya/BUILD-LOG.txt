@@ -1,4 +1,4 @@
-Mon Dec 21 00:17:16 UTC 2026
+Mon Dec 21 00:46:04 UTC 2026
 Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 == ExplicitFormula
 ExplicitFormula.lean:66:19: warning: `if_false` has been deprecated: Use `ite_false` instead
@@ -508,6 +508,48 @@ hilbert-polya/Fiber.lean:144:21: warning: `if_neg` has been deprecated: Use `ite
 'HilbertPolya.tsum_fiber_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 == hilbert-polya/Density
 'HilbertPolya.fiber_sum_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+== hilbert-polya/Symmetry
+hilbert-polya/Symmetry.lean:47:8: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+'HilbertPolya.zetaOrder_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+== hilbert-polya/Simple
+'HilbertPolya.norm_sq_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+== hilbert-polya/Gram
+hilbert-polya/Gram.lean:17:11: warning: Variable name `ρ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ρ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+hilbert-polya/Gram.lean:18:12: warning: Variable name `ρ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ρ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'HilbertPolya.inner_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertPolya.T_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+== hilbert-polya/Full
+'HilbertPolya.dense_span_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertPolya.unique_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertPolya.eigenvalue_iff_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertPolya.eigenvector_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+== hilbert-polya/Main
+'HilbertPolya.zetaOrder_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertPolya.hilbertPolya_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+== hilbert-polya/Prime
+'HilbertPolya.UcL' depends on axioms: [propext, Classical.choice, Quot.sound]
+== hilbert-polya/Space
+hilbert-polya/Space.lean:46:0: warning: Definition `HilbertPolya.core` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+'HilbertPolya.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertPolya.equivZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+== hilbert-polya/Transport
+'HilbertPolya.transport_isSelfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+== hilbert-polya/PrimeOperator
+'HilbertPolya.hilbertPolya_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+== hilbert-polya/Spectrum
+'HilbertPolya.primeOperator_resolvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertPolya.primeOperator_eigenspace_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 BUILD OK
 exit 0
-Mon Dec 21 00:23:11 UTC 2026
+Mon Dec 21 00:52:39 UTC 2026

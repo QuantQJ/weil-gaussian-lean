@@ -130,6 +130,42 @@ the archimedean term, the map `g ↦ i g′` is carried isometrically to multipl
 of the zeros, and the image spans, up to closure, the vectors that are constant on the indices of
 each zero.
 
+### The Hilbert space of the Weil form and its operator
+
+A test function `a` (`HilbertPolya.TF`) is real, smooth, compactly supported, with
+`∫ a(x) e^{±x/2} dx = 0`. `a.Q = −W(a ⋆ a(−·))` and `B a b = (Q(a + b) − Q(a) − Q(b)) / 2`, where `W`
+is the Weil functional (`FleetWeilCriterion.weilSum`: the archimedean term plus a sum over primes).
+
+`HilbertPolya.HP` (`Space.lean`) is the completion of the complex test functions `a + i·b` under the
+Hermitian form `ip` built from `B`. Its definition uses `W` only. `vec a : HP` is the vector of `a`,
+and `primeOperator` is a `LinearPMap` on `HP`. `HilbertPolya.hilbertPolya_prime`
+(`PrimeOperator.lean`) is the conjunction of the first six rows:
+
+| Lean theorem | Statement |
+|---|---|
+| `HilbertPolya.inner_vec` | `⟪vec a, vec b⟫ = B a b` |
+| `HilbertPolya.dense_span_vec` | the vectors `vec a` span a dense subspace of `HP` |
+| `HilbertPolya.primeOperator_isSelfAdjoint` | `primeOperator† = primeOperator` |
+| `HilbertPolya.primeOperator_vec` | `primeOperator (vec a) = i · vec a′` |
+| `HilbertPolya.primeOperator_unique` | a self-adjoint operator `S` on `HP` with `S (vec a) = i · vec a′` for every test function `a` equals `primeOperator` |
+| `HilbertPolya.primeOperator_eigenvalue_iff` | `μ` is an eigenvalue of `primeOperator` exactly when `1/2 + iμ` is a nontrivial zero of `ζ` |
+| `HilbertPolya.primeOperator_eigenspace_one` | two eigenvectors for the same eigenvalue are proportional |
+| `HilbertPolya.primeOperator_resolvent` | if `1/2 + iμ` is not a nontrivial zero, then `primeOperator − μ` maps its domain onto `HP` with a bounded inverse |
+| `HilbertPolya.equivZ` | a unitary map `HP ≃ ℓ²(Z)`, `Z` the set of nontrivial zeros, sending `vec a` to `(√(mZ ρ) · ft a (hZ ρ))_ρ` (`hZ ρ` the height, `mZ ρ` the order of `ρ`) and `primeOperator` to multiplication by `hZ` |
+
+Supporting statements on `ℓ²(Z)`: `HilbertPolya.hilbertPolya_arithmetic` (`Main.lean`),
+`norm_sq_U`, `inner_U`, `dense_span_U`, `unique_selfAdjoint`, `eigenvalue_iff_Z`, `eigenvector_single`,
+`resolvent_Z`. `HilbertPolya.zetaOrder_conj` (`Symmetry.lean`): a nontrivial zero and its conjugate
+have the same order. `HilbertPolya.transport_isSelfAdjoint` (`Transport.lean`, Mathlib only):
+self-adjointness of a `LinearPMap` is preserved by a unitary map.
+
+Related work: M. Suzuki, *On the Hilbert space derived from the Weil distribution*, Canad. J. Math.
+(2025), [doi:10.4153/S0008414X25101739](https://doi.org/10.4153/S0008414X25101739), constructs this
+completion assuming the Riemann hypothesis, identifies it with the weighted `ℓ²` space over the zeros
+(Lemma 5.4) and shows that with the operator `ψ ↦ iψ′` it is a Hilbert–Pólya space with simple
+eigenvalues (Section 6). The files here are a Lean formalization of that picture on top of the
+formalized Riemann hypothesis, with the uniqueness and resolvent statements above.
+
 Compiled with Lean `v4.34.1` on 21 December 2026 (UTC); the output is `hilbert-polya/BUILD-LOG.txt`
 (axioms `propext`, `Classical.choice`, `Quot.sound`). To repeat it, build that module in a checkout
 of OpenAI's repository and run `OAI_LEAN=<checkout>/lean sh hilbert-polya/build.sh`. OpenAI's
