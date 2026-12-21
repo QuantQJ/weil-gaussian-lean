@@ -104,7 +104,7 @@ its header was written before the import existed. `Unconditional.lean` was compi
 `unconditional/BUILD-LOG.txt` and `BUILD-LOG-2.txt` (axioms `propext`, `Classical.choice`, `Quot.sound`). Alpöge's
 library is not redistributed here.
 
-## A Hilbert–Pólya operator
+## The Hilbert space of the Weil form
 
 `hilbert-polya/` imports module `OAI.NumberTheory.ExtendedRiemannHypothesis.Main` of OpenAI's
 [`math`](https://github.com/openai/math) repository (commit `0a7d702b`), which proves
@@ -130,7 +130,7 @@ the archimedean term, the map `g ↦ i g′` is carried isometrically to multipl
 of the zeros, and the image spans, up to closure, the vectors that are constant on the indices of
 each zero.
 
-### The Hilbert space of the Weil form and its operator
+### The completion and its operator
 
 A test function `a` (`HilbertPolya.TF`) is real, smooth, compactly supported, with
 `∫ a(x) e^{±x/2} dx = 0`. `a.Q = −W(a ⋆ a(−·))` and `B a b = (Q(a + b) − Q(a) − Q(b)) / 2`, where `W`
