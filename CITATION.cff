@@ -13,6 +13,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24578750"
     description: "Lean sources at tag v1.1"
+  - type: doi
+    value: "10.5281/zenodo.25467654"
+    description: "Lean sources at tag v1.8 (hilbert-polya/)"
 preferred-citation:
   type: article
   title: "A Gaussian form of Weil's positivity criterion for the Riemann hypothesis"
